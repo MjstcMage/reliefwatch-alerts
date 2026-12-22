@@ -16,6 +16,7 @@ def check_alert(entry: dict) -> int:
     else:
         return 2
 
+
 with open("reports.csv", "r", encoding = "utf-8") as file:
     dict_file = csv.DictReader(file)
     flagged = 0
