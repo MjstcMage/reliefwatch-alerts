@@ -1,29 +1,26 @@
-# Start here. Type the Day 1 code below this line.
-print("Relief watch is now running")
+import csv
 
-WATCHED_LOCATIONS = ["pine reach", "montenegro"]
-TYPES_OF_THREATS = ["flood", "attack", "terrorism", "terrorist"]
-RELIABLE_SOURCES = ["booboo times", "the nigerian prince chronicles"]
+WATCHED_LOCATIONS = ["pine reach", "stone bay"]
+TYPES_OF_THREATS = ["flood", "attack", "terrorism", "terrorist", "storm"]
+RELIABLE_SOURCES = ["pine reach bulletin", "the nigerian prince chronicles", "juniper vale bulletin"]
 
-REPORT = {
-    "location": "Pine Reach",
-    "threat": "Flood",
-    "status": "ACTIVE",
-    "headline": "Pine reach flooded BADLY. OHMYGAWWW",
-    "source": "Bulletin board"
-}
 
-print(REPORT.get("location")) #NOTE: Both options work. Using .get() method, OR using square brackets (similar to
-print(REPORT["headline"])     #accessing from a list)
-print("Pine Reach" in REPORT)
-print("Pine Reach".lower().strip() in WATCHED_LOCATIONS)
+with open("reports.csv", "r", encoding = "utf-8") as file:
+    dict_file = csv.DictReader(file)
 
-if(
-    REPORT["location"].lower().strip() in WATCHED_LOCATIONS and
-    REPORT["threat"].lower().strip() in TYPES_OF_THREATS
-    ): #NOTE: At the end of the if you need to add a colon
+    for entry in dict_file:
 
-    if REPORT["source"].lower().strip() in RELIABLE_SOURCES:
-        print("ALERT ISSUED from reliable source:" + REPORT["source"])
-    else:
-        print("ALERT ISSUED from less reliable source: " + REPORT["source"])
+        alarm = (entry.get("location").lower().strip() in WATCHED_LOCATIONS and
+                entry.get("hazard").lower().strip() in TYPES_OF_THREATS and
+                entry.get("status").lower().strip() == "active")
+
+        if (
+            alarm and
+            entry.get("source").lower().strip() in RELIABLE_SOURCES
+         ):
+             print("ALARM ISSUED at ", entry.get("location"), " for ", entry.get("hazard"), " from ", entry.get("source"))
+
+        elif alarm and entry.get("source") not in RELIABLE_SOURCES :
+            print("ALARM ISSUED at ", entry.get("location"), " for ", entry.get("hazard"), " from UNRELIABLE SOURCE ",
+                entry.get("source"))
+
